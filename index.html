@@ -128,9 +128,9 @@
 (function(){
   // ====== IMPOSTAZIONI (modificare qui) ======
   var PIXEL_ID = "856852597216949";   // pixel Meta di SFA
-  var JOTFORM_ID = "";                // ID del modulo Jotform "Iscrizione classe 18 gennaio" (da inserire)
+  var JOTFORM_ID = "263454119337358";  // modulo Jotform "Iscrizione classe pratica SFA - 18 gennaio 2027" (account EU)
   // nomi dei campi Jotform (si leggono dal modulo una volta creato)
-  var J = {nome:"", cognome:"", ruolo:"", salone:"", email:"", tel:"", mkt:"", rif:""};
+  var J = {nome:"q2_nome", cognome:"q3_cognome", ruolo:"q4_ruolo", salone:"q5_salone", email:"q6_email", tel:"q7_telefono", ok:"q8_privacy", mkt:"q9_marketing", rif:"q10_rif"};
   var THANKS = "grazie.html";
   // ===========================================
 
@@ -171,7 +171,7 @@
       nome: $("nome").value.trim(), cognome: $("cognome").value.trim(),
       ruolo: (document.querySelector('input[name="ruolo"]:checked') || {}).value || "",
       salone: $("salone").value.trim(), email: $("email").value.trim(), tel: $("tel").value.trim(),
-      mkt: $("mkt").checked ? "Sì" : "No", rif: code
+      ok: "Sì", mkt: $("mkt").checked ? "Sì" : "No", rif: code
     };
     var digits = v.tel.replace(/[^0-9]/g,"");
     var err = "";
@@ -194,7 +194,7 @@
     Object.keys(J).forEach(function(k){ if(J[k]) body.append(J[k], v[k]); });
     var done = false;
     function go(){ if(!done){ done = true; location.href = next; } }
-    fetch("https://submit.jotform.com/submit/" + JOTFORM_ID + "/", {method:"POST", mode:"no-cors", body: body})
+    fetch("https://eu-submit.jotform.com/submit/" + JOTFORM_ID + "/", {method:"POST", mode:"no-cors", body: body})
       .then(go, function(){ $("send").disabled = false; $("send").textContent = "Iscrivimi e scarica il file"; $("err").textContent = "Qualcosa non è andato: riprova tra un attimo."; done = true; });
     setTimeout(go, 6000);
   });
