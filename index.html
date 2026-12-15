@@ -130,7 +130,8 @@
   var PIXEL_ID = "856852597216949";   // pixel Meta di SFA
   var JOTFORM_ID = "263454119337358";  // modulo Jotform "Iscrizione classe pratica SFA - 18 gennaio 2027" (account EU)
   // nomi dei campi Jotform (si leggono dal modulo una volta creato)
-  var J = {nome:"q2_nome", cognome:"q3_cognome", ruolo:"q4_ruolo", salone:"q5_salone", email:"q6_email", tel:"q7_telefono", ok:"q8_privacy", mkt:"q9_marketing", rif:"q10_rif"};
+  var J = {nome:"q2_nome", cognome:"q3_cognome", ruolo:"q4_ruolo", salone:"q5_salone", email:"q6_email", tel:"q7_telefono", ok:"q8_privacy", mkt:"q9_marketing", rif:"q10_rif", fascia:"q11_fascia"};
+  var EVENTO = new Date("2027-01-18T18:00:00+01:00"); // data e ora della classe
   var THANKS = "grazie.html";
   // ===========================================
 
@@ -164,6 +165,9 @@
     r.addEventListener("change", function(){ $("salone").placeholder = r.value === "No" ? "Se lavori in un salone, scrivi quale (facoltativo)" : ""; });
   });
 
+  // fascia per le mail: A = mancano 5 giorni o più, B = da 36 ore a 5 giorni, C = meno di 36 ore
+  function fascia(){ var h = (EVENTO - new Date()) / 36e5; return h >= 120 ? "A" : (h >= 36 ? "B" : "C"); }
+
   // ---- Invio ----
   $("f").addEventListener("submit", function(ev){
     ev.preventDefault();
@@ -171,7 +175,8 @@
       nome: $("nome").value.trim(), cognome: $("cognome").value.trim(),
       ruolo: (document.querySelector('input[name="ruolo"]:checked') || {}).value || "",
       salone: $("salone").value.trim(), email: $("email").value.trim(), tel: $("tel").value.trim(),
-      ok: "Sì", mkt: $("mkt").checked ? "Sì" : "No", rif: code
+      ok: "Sì", mkt: $("mkt").checked ? "Sì" : "No", rif: code,
+      fascia: fascia()
     };
     var digits = v.tel.replace(/[^0-9]/g,"");
     var err = "";
