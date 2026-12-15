@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SFA//Classe//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:classe-sfa-20270118@diana-sfa.github.io
+DTSTAMP:20261215T120000Z
+DTSTART:20270118T170000Z
+DTEND:20270118T180000Z
+SUMMARY:Classe pratica Salon Financial Academy
+DESCRIPTION:Classe pratica gratuita con Diana su come usare il file per tenere i conti del salone. Il link di Google Meet arriva per email e WhatsApp. Per info: WhatsApp 393 927 1788
+LOCATION:Google Meet
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Classe pratica Salon Financial Academy
+END:VALARM
+END:VEVENT
+END:VCALENDAR
