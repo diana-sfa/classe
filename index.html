@@ -106,7 +106,7 @@
     <label class="consent"><input type="checkbox" id="mkt"><span>Voglio ricevere anche altri consigli e proposte di Salon Financial Academy. (facoltativo)</span></label>
 
     <p class="err" id="err"></p>
-    <button class="btn btn-main" id="send" type="submit">Iscrivimi e scarica il file</button>
+    <button class="btn btn-main" id="send" type="submit">Iscriviti e scarica il file</button>
     <p class="safe">Niente spam: i tuoi dati non vengono ceduti a nessuno.</p>
   </form>
 
@@ -200,7 +200,7 @@
     var done = false;
     function go(){ if(!done){ done = true; location.href = next; } }
     fetch("https://eu-submit.jotform.com/submit/" + JOTFORM_ID + "/", {method:"POST", mode:"no-cors", body: body})
-      .then(go, function(){ $("send").disabled = false; $("send").textContent = "Iscrivimi e scarica il file"; $("err").textContent = "Qualcosa non è andato: riprova tra un attimo."; done = true; });
+      .then(go, function(){ $("send").disabled = false; $("send").textContent = "Iscriviti e scarica il file"; $("err").textContent = "Qualcosa non è andato: riprova tra un attimo."; done = true; });
     setTimeout(go, 6000);
   });
 
